@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>日志查看（logs）</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>日志查看</h1>
+      <p class="meta">
+        数据来源：<code>logs/</code> 目录（模拟远端服务日志） · <span id="logRoot"></span>
+      </p>
+    </header>
+    <main class="layout">
+      <aside class="sidebar">
+        <h2>文件</h2>
+        <ul id="fileList" class="file-list"></ul>
+        <p id="fileError" class="error" hidden></p>
+      </aside>
+      <section class="viewer">
+        <div class="toolbar">
+          <label>
+            模式
+            <select id="modeSelect">
+              <option value="tail">末尾行 (tail)</option>
+              <option value="slice">分页 (offset/limit)</option>
+            </select>
+          </label>
+          <span id="tailGroup">
+            <label>
+              行数
+              <input type="number" id="tailInput" min="1" value="500" />
+            </label>
+          </span>
+          <span id="sliceGroup" hidden>
+            <label>
+              offset
+              <input type="number" id="offsetInput" min="0" value="0" />
+            </label>
+            <label>
+              limit
+              <input type="number" id="limitInput" min="1" value="200" />
+            </label>
+          </span>
+          <label>
+            高亮关键字
+            <input type="text" id="highlightInput" placeholder="可选" autocomplete="off" />
+          </label>
+          <button type="button" id="reloadBtn">重新加载</button>
+        </div>
+        <div class="viewer-head">
+          <h2 id="viewerTitle">请选择文件</h2>
+          <p class="viewer-meta" id="viewerMeta"></p>
+        </div>
+        <pre id="logPre" class="log-pre" aria-live="polite"></pre>
+        <p id="contentError" class="error" hidden></p>
+      </section>
+    </main>
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>

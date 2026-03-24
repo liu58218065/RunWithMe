@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local env (keep .env.example)
+.env
+
+# IDE
+.idea/
+.vscode/
